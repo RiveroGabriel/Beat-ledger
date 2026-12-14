@@ -1,0 +1,23 @@
+{
+  "name": "prodgived-vault",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Catálogo privado de beats de Prod.Gived, con Google Sheets como base de datos.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "test": "node scripts/test.mjs",
+    "format": "prettier --write .",
+    "lint": "prettier --check ."
+  },
+  "dependencies": {
+    "@googleapis/sheets": "18.3.0",
+    "google-auth-library": "11.4.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.8.1"
+  }
+}
