@@ -1,8 +1,11 @@
 import { ESTADOS, computeStats, estadoSlug, filterBeats } from './model.js';
+import { tipoSlug } from './samples-model.js';
 import { icon } from './icons.js';
 import { esc, isSafeLink } from './utils.js';
 
 const $ = (id) => document.getElementById(id);
+
+let lastSection = null;
 
 export const CONNECTION_LABELS = {
   demo: 'Modo Local / Demo',
@@ -28,9 +31,19 @@ export function renderSection(state) {
   $('section-title').textContent = isBeats ? 'Beats' : 'Samples';
   $('btn-new-label').textContent = isBeats ? 'Nuevo Beat' : 'Nuevo Sample';
   $('btn-new').title = isBeats ? 'Crear un beat nuevo' : 'Crear un sample nuevo';
+  $('nav-count-beats').textContent = String(state.beats.length);
+  $('nav-count-samples').textContent = String(state.samples.length);
   document.querySelectorAll('.nav-item').forEach((item) => {
     item.classList.toggle('active', item.dataset.section === state.section);
   });
+  document.querySelectorAll('.vt-btn').forEach((btn) => {
+    const activeView = btn.dataset.section === 'beats' ? state.beatsView : state.samplesView;
+    btn.classList.toggle('active', btn.dataset.view === activeView);
+  });
+  if (lastSection !== state.section) {
+    lastSection = state.section;
+    $('search-input').value = isBeats ? state.filters.search : state.sampleFilters.search;
+  }
 }
 
 export function renderStats(state) {
@@ -39,6 +52,18 @@ export function renderStats(state) {
   $('stat-publicados').textContent = stats.publicados;
   $('stat-pendientes').textContent = stats.pendientes;
   $('stat-sample').textContent = stats.conSample;
+}
+
+function applyOrden(list, orden) {
+  if (orden === 'antiguos') {
+    return [...list].sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
+  }
+  if (orden === 'az') {
+    return [...list].sort((a, b) =>
+      a.nombre_final.localeCompare(b.nombre_final, 'es', { sensitivity: 'base' }),
+    );
+  }
+  return [...list].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
 }
 
 function estadoOptions(selected) {
@@ -118,58 +143,72 @@ function rowHtml(beat) {
   </tr>`;
 }
 
-function cardHtml(beat) {
-  return `<article class="beat-card">
-    <header class="beat-card-head">
-      <div class="beat-card-titles">
-        <div class="beat-name">${esc(beat.nombre_final)}</div>
-        ${beat.nombre_trabajo !== '' ? `<div class="beat-work">${esc(beat.nombre_trabajo)}</div>` : ''}
-      </div>
-      ${estadoSelectHtml(beat)}
-    </header>
-    <div class="beat-card-meta">
-      ${canalBadgeHtml(beat)}
-      <span class="pill">${esc(beat.estilo)}</span>
-      ${beat.bpm !== null ? `<span class="pill mono">${esc(beat.bpm)} BPM</span>` : ''}
-      ${beat.key !== '' ? `<span class="pill mono">${esc(beat.key)}</span>` : ''}
-      ${sampleBadgeHtml(beat)}
-      ${beat.fecha !== '' ? `<span class="pill mono">${esc(beat.fecha)}</span>` : ''}
+function beatCardHtml(beat) {
+  const bannerClass = `banner-${tipoSlug(beat.estilo)}`;
+  return `<article class="beatcard">
+    <div class="beatcard-banner ${bannerClass}">
+      <span class="banner-bpm mono">${beat.bpm === null ? '—' : esc(beat.bpm)}<small>BPM</small></span>
+      <span class="banner-key mono">${esc(beat.key === '' ? '—' : beat.key)}</span>
     </div>
-    ${
-      beat.tiene_sample === 'SI' && beat.detalle_sample !== ''
-        ? `<div class="beat-card-sample mono">${esc(beat.detalle_sample)}</div>`
-        : ''
-    }
-    <footer class="beat-card-foot">
+    <div class="beatcard-body">
+      <div class="beatcard-head">
+        <h3 class="beatcard-title">${esc(beat.nombre_final)}</h3>
+        ${estadoSelectHtml(beat)}
+      </div>
+      ${beat.nombre_trabajo !== '' ? `<p class="beatcard-sub mono">${esc(beat.nombre_trabajo)}</p>` : ''}
+      <div class="beatcard-tags">
+        ${canalBadgeHtml(beat)}
+        <span class="pill pill-estilo">${esc(beat.estilo)}</span>
+        ${sampleBadgeHtml(beat)}
+      </div>
+      <div class="beatcard-meta mono">
+        ${icon('clock', 12)}
+        <span>${esc(beat.fecha === '' ? '—' : beat.fecha)}</span>
+      </div>
+    </div>
+    <footer class="beatcard-foot">
       ${linksHtml(beat)}
       ${actionsHtml(beat)}
     </footer>
   </article>`;
 }
 
-function skeletonHtml() {
+function skeletonRows() {
   return '<tr class="skeleton-tr"><td colspan="8"><div class="skeleton-bar"></div></td></tr>'.repeat(
     4,
   );
 }
 
+function skeletonCards() {
+  const card =
+    '<article class="beatcard skeleton-card">' +
+    '<div class="sk sk-banner"></div>' +
+    '<div class="sk sk-line" style="width: 68%"></div>' +
+    '<div class="sk sk-line" style="width: 42%"></div>' +
+    '<div class="sk sk-line" style="width: 88%"></div>' +
+    '</article>';
+  return card.repeat(8);
+}
+
 export function renderTable(state) {
   const shell = $('table-shell');
   shell.classList.toggle('is-loading', state.loading);
-  const beats = filterBeats(state.beats, state.filters);
+  const beats = applyOrden(filterBeats(state.beats, state.filters), state.filters.orden);
+  const showGrid = state.beatsView === 'grid';
+  const loadingFirst = state.loading && state.beats.length === 0;
+  const empty = !loadingFirst && beats.length === 0;
 
-  if (state.loading && state.beats.length === 0) {
-    $('tbody').innerHTML = skeletonHtml();
-    $('cards-wrap').innerHTML = '';
-    $('table-empty').hidden = true;
-    $('table-wrap').hidden = false;
-    return;
-  }
-
-  const empty = beats.length === 0;
   $('table-empty').hidden = !empty;
-  $('table-wrap').hidden = empty;
-  $('cards-wrap').hidden = empty;
-  $('tbody').innerHTML = empty ? '' : beats.map(rowHtml).join('');
-  $('cards-wrap').innerHTML = empty ? '' : beats.map(cardHtml).join('');
+  if (loadingFirst) {
+    $('tbody').innerHTML = skeletonRows();
+    $('cards-wrap').innerHTML = skeletonCards();
+  } else if (empty) {
+    $('tbody').innerHTML = '';
+    $('cards-wrap').innerHTML = '';
+  } else {
+    $('tbody').innerHTML = beats.map(rowHtml).join('');
+    $('cards-wrap').innerHTML = beats.map(beatCardHtml).join('');
+  }
+  $('table-wrap').hidden = showGrid || empty;
+  $('cards-wrap').hidden = !showGrid || empty;
 }

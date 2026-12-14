@@ -19,6 +19,18 @@ export function renderSampleStats(state) {
   $('stat-samples-sin-usar').textContent = stats.sinUsar;
 }
 
+function applyOrden(list, orden) {
+  if (orden === 'antiguos') {
+    return [...list].sort((a, b) => (a.fecha || '').localeCompare(b.fecha || ''));
+  }
+  if (orden === 'az') {
+    return [...list].sort((a, b) =>
+      a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }),
+    );
+  }
+  return [...list].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+}
+
 function estadoOptions(selected) {
   return ESTADOS_SAMPLE.map(
     (estado) =>
@@ -94,52 +106,75 @@ function rowHtml(sample) {
   </tr>`;
 }
 
-function cardHtml(sample) {
-  return `<article class="beat-card">
-    <header class="beat-card-head">
-      <div class="beat-card-titles">
-        <div class="beat-name">${esc(sample.nombre)}</div>
-        ${sample.origen !== '' ? `<div class="beat-work">${esc(sample.origen)}</div>` : ''}
-      </div>
-      ${estadoSelectHtml(sample)}
-    </header>
-    <div class="beat-card-meta">
-      ${tipoBadgeHtml(sample)}
-      ${sample.bpm !== null ? `<span class="pill mono">${esc(sample.bpm)} BPM</span>` : ''}
-      ${sample.key !== '' ? `<span class="pill mono">${esc(sample.key)}</span>` : ''}
-      ${sample.fecha !== '' ? `<span class="pill mono">${esc(sample.fecha)}</span>` : ''}
+function sampleCardHtml(sample) {
+  const bannerClass = `banner-${tipoSlug(sample.tipo)}`;
+  return `<article class="beatcard">
+    <div class="beatcard-banner ${bannerClass}">
+      <span class="banner-bpm mono">${sample.bpm === null ? '—' : esc(sample.bpm)}<small>BPM</small></span>
+      <span class="banner-key mono">${esc(sample.key === '' ? '—' : sample.key)}</span>
     </div>
-    ${sample.notas !== '' ? `<div class="beat-card-notas">${esc(sample.notas)}</div>` : ''}
-    <footer class="beat-card-foot">
+    <div class="beatcard-body">
+      <div class="beatcard-head">
+        <h3 class="beatcard-title">${esc(sample.nombre)}</h3>
+        ${estadoSelectHtml(sample)}
+      </div>
+      ${sample.origen !== '' ? `<p class="beatcard-sub mono">${esc(sample.origen)}</p>` : ''}
+      <div class="beatcard-tags">
+        ${tipoBadgeHtml(sample)}
+        <span class="pill pill-estilo">${esc(sample.tipo)}</span>
+      </div>
+      <div class="beatcard-meta mono">
+        ${icon('clock', 12)}
+        <span>${esc(sample.fecha === '' ? '—' : sample.fecha)}</span>
+      </div>
+      ${sample.notas !== '' ? `<p class="beatcard-notas">${esc(sample.notas)}</p>` : ''}
+    </div>
+    <footer class="beatcard-foot">
       ${linksHtml(sample)}
       ${actionsHtml(sample)}
     </footer>
   </article>`;
 }
 
-function skeletonHtml() {
+function skeletonRows() {
   return '<tr class="skeleton-tr"><td colspan="7"><div class="skeleton-bar"></div></td></tr>'.repeat(
     4,
   );
 }
 
+function skeletonCards() {
+  const card =
+    '<article class="beatcard skeleton-card">' +
+    '<div class="sk sk-banner"></div>' +
+    '<div class="sk sk-line" style="width: 68%"></div>' +
+    '<div class="sk sk-line" style="width: 42%"></div>' +
+    '<div class="sk sk-line" style="width: 88%"></div>' +
+    '</article>';
+  return card.repeat(8);
+}
+
 export function renderSampleTable(state) {
   const shell = $('sample-shell');
   shell.classList.toggle('is-loading', state.loadingSamples);
-  const samples = filterSamples(state.samples, state.sampleFilters);
+  const samples = applyOrden(
+    filterSamples(state.samples, state.sampleFilters),
+    state.sampleFilters.orden,
+  );
+  const showGrid = state.samplesView === 'grid';
+  const loadingFirst = state.loadingSamples && state.samples.length === 0;
+  const empty = !loadingFirst && samples.length === 0;
 
-  if (state.loadingSamples && state.samples.length === 0) {
-    $('sample-tbody').innerHTML = skeletonHtml();
-    $('sample-cards-wrap').innerHTML = '';
-    $('sample-empty').hidden = true;
-    $('sample-table-wrap').hidden = false;
-    return;
-  }
-
-  const empty = samples.length === 0;
   $('sample-empty').hidden = !empty;
-  $('sample-table-wrap').hidden = empty;
-  $('sample-cards-wrap').hidden = empty;
-  $('sample-tbody').innerHTML = empty ? '' : samples.map(rowHtml).join('');
-  $('sample-cards-wrap').innerHTML = empty ? '' : samples.map(cardHtml).join('');
+  if (loadingFirst) {
+    $('sample-tbody').innerHTML = skeletonRows();
+    $('sample-cards-wrap').innerHTML = skeletonCards();
+  } else if (empty) {
+    $('sample-tbody').innerHTML = '';
+    $('sample-cards-wrap').innerHTML = '';
+  } else {
+    $('sample-tbody').innerHTML = samples.map(rowHtml).join('');
+    $('sample-cards-wrap').innerHTML = samples.map(sampleCardHtml).join('');
+  }
+  $('sample-table-wrap').hidden = showGrid || empty;
+  $('sample-cards-wrap').hidden = !showGrid || empty;
 }

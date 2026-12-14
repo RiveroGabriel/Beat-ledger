@@ -40,16 +40,16 @@ function onStateChange(state) {
   } else if (state.connection !== 'login-required') {
     loginRendered = false;
   }
+  const searchValue = state.section === 'beats' ? state.filters.search : state.sampleFilters.search;
+  $('btn-clear-search').hidden = searchValue === '';
   if (state.section === 'beats') {
     renderStats(state);
     renderTable(state);
     $('btn-clear-filters').hidden = !hasActiveFilters(state.filters);
-    $('btn-clear-search').hidden = state.filters.search === '';
   } else {
     renderSampleStats(state);
     renderSampleTable(state);
     $('btn-clear-sample-filters').hidden = !hasActiveSampleFilters(state.sampleFilters);
-    $('btn-clear-sample-search').hidden = state.sampleFilters.search === '';
   }
 }
 
@@ -208,46 +208,63 @@ function bindHeader() {
   $('btn-settings').addEventListener('click', () => openSettings(getState()));
 }
 
-function bindFilters() {
-  $('search-input').addEventListener('input', (event) => setFilter('search', event.target.value));
+function bindSearch() {
+  $('search-input').addEventListener('input', (event) => {
+    if (getState().section === 'beats') {
+      setFilter('search', event.target.value);
+    } else {
+      setSampleFilter('search', event.target.value);
+    }
+  });
   $('btn-clear-search').addEventListener('click', () => {
     $('search-input').value = '';
-    setFilter('search', '');
+    if (getState().section === 'beats') {
+      setFilter('search', '');
+    } else {
+      setSampleFilter('search', '');
+    }
   });
+}
+
+function bindFilters() {
   $('filter-canal').addEventListener('change', (event) => setFilter('canal', event.target.value));
   $('filter-estilo').addEventListener('change', (event) => setFilter('estilo', event.target.value));
   $('filter-estado').addEventListener('change', (event) => setFilter('estado', event.target.value));
   $('filter-sample').addEventListener('change', (event) => setFilter('sample', event.target.value));
+  $('filter-orden').addEventListener('change', (event) => setFilter('orden', event.target.value));
   $('btn-clear-filters').addEventListener('click', () => {
-    $('search-input').value = '';
     $('filter-canal').value = '';
     $('filter-estilo').value = '';
     $('filter-estado').value = '';
     $('filter-sample').value = '';
-    setState({ filters: { search: '', canal: '', estilo: '', estado: '', sample: '' } });
+    $('filter-orden').value = '';
+    setState({ filters: { search: '', canal: '', estilo: '', estado: '', sample: '', orden: '' } });
   });
 }
 
 function bindSampleFilters() {
-  $('sample-search-input').addEventListener('input', (event) =>
-    setSampleFilter('search', event.target.value),
-  );
-  $('btn-clear-sample-search').addEventListener('click', () => {
-    $('sample-search-input').value = '';
-    setSampleFilter('search', '');
-  });
   $('filter-tipo').addEventListener('change', (event) =>
     setSampleFilter('tipo', event.target.value),
   );
   $('filter-estado-sample').addEventListener('change', (event) =>
     setSampleFilter('estado', event.target.value),
   );
+  $('filter-orden-sample').addEventListener('change', (event) =>
+    setSampleFilter('orden', event.target.value),
+  );
   $('btn-clear-sample-filters').addEventListener('click', () => {
-    $('sample-search-input').value = '';
     $('filter-tipo').value = '';
     $('filter-estado-sample').value = '';
-    setState({ sampleFilters: { search: '', tipo: '', estado: '' } });
+    $('filter-orden-sample').value = '';
+    setState({ sampleFilters: { search: '', tipo: '', estado: '', orden: '' } });
   });
+}
+
+function bindViewToggles() {
+  $('btn-view-grid').addEventListener('click', () => setState({ beatsView: 'grid' }));
+  $('btn-view-list').addEventListener('click', () => setState({ beatsView: 'list' }));
+  $('btn-sample-view-grid').addEventListener('click', () => setState({ samplesView: 'grid' }));
+  $('btn-sample-view-list').addEventListener('click', () => setState({ samplesView: 'list' }));
 }
 
 function bindTable() {
@@ -286,8 +303,10 @@ function syncSamples() {
 function bindAll() {
   bindNav();
   bindHeader();
+  bindSearch();
   bindFilters();
   bindSampleFilters();
+  bindViewToggles();
   bindTable();
   bindSampleTable();
   bindBeatForm();

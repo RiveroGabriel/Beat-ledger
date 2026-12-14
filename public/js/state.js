@@ -2,12 +2,14 @@ let state = {
   booted: false,
   connection: 'demo',
   section: 'beats',
+  beatsView: 'grid',
+  samplesView: 'grid',
   loading: false,
   loadingSamples: false,
   beats: [],
   samples: [],
-  filters: { search: '', canal: '', estilo: '', estado: '', sample: '' },
-  sampleFilters: { search: '', tipo: '', estado: '' },
+  filters: { search: '', canal: '', estilo: '', estado: '', sample: '', orden: '' },
+  sampleFilters: { search: '', tipo: '', estado: '', orden: '' },
   config: null,
 };
 

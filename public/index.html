@@ -8,12 +8,12 @@
       name="description"
       content="Catálogo privado de beats y samples de Prod.Gived: Detroit, Detroit Sample, Chill Detroit y español."
     />
-    <meta name="theme-color" content="#0B0D10" />
+    <meta name="theme-color" content="#0A0A0C" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -81,24 +81,25 @@
 
     <div id="app" hidden>
       <div class="layout">
-        <aside class="sidebar">
-          <div class="sidebar-brand">
-            <svg class="brand-mark" viewBox="0 0 34 32" aria-hidden="true">
-              <rect x="4" y="12" width="4" height="8" rx="1.5" />
-              <rect x="11" y="6" width="4" height="20" rx="1.5" />
-              <rect x="18" y="10" width="4" height="12" rx="1.5" />
-              <rect x="25" y="14" width="4" height="4" rx="1.5" />
-            </svg>
-            <div class="brand-text">
-              <span class="brand-name">PROD.GIVED</span>
-              <span class="brand-sub">// VAULT</span>
+        <header class="topbar">
+          <div class="topbar-inner container">
+            <div class="brand">
+              <svg class="brand-mark" viewBox="0 0 34 32" aria-hidden="true">
+                <rect x="4" y="12" width="4" height="8" rx="1.5" />
+                <rect x="11" y="6" width="4" height="20" rx="1.5" />
+                <rect x="18" y="10" width="4" height="12" rx="1.5" />
+                <rect x="25" y="14" width="4" height="4" rx="1.5" />
+              </svg>
+              <div class="brand-text">
+                <span class="brand-name">PROD.GIVED</span>
+                <span class="brand-sub">// VAULT</span>
+              </div>
             </div>
-          </div>
-          <nav class="sidenav" aria-label="Secciones">
-            <button type="button" class="nav-item active" data-section="beats">
+
+            <div class="topsearch">
               <svg
-                width="17"
-                height="17"
+                width="15"
+                height="15"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -107,16 +108,167 @@
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path d="M9 18V5l12-2v13" />
-                <circle cx="6" cy="18" r="3" />
-                <circle cx="18" cy="16" r="3" />
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
               </svg>
-              <span>Beats</span>
-            </button>
-            <button type="button" class="nav-item" data-section="samples">
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Empezá a escribir para buscar..."
+                aria-label="Buscar en la sección activa"
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                id="btn-clear-search"
+                class="clear-x"
+                aria-label="Limpiar búsqueda"
+                hidden
+              >
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="topbar-actions">
+              <div id="conn-chip" class="conn conn-demo">
+                <span id="conn-dot" class="conn-dot"></span>
+                <span id="conn-text" class="conn-text">Iniciando...</span>
+              </div>
+              <button
+                type="button"
+                id="btn-settings"
+                class="btn btn-ghost btn-icon-only"
+                title="Configuración y sesión"
+                aria-label="Configuración y sesión"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="btn-reload"
+                class="btn btn-violet btn-icon-only"
+                title="Recargar datos"
+                aria-label="Recargar datos"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                  <path d="M8 16H3v5" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="btn-new"
+                class="btn btn-primary"
+                title="Crear un beat nuevo"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" />
+                </svg>
+                <span id="btn-new-label" class="btn-label">Nuevo Beat</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="layout-body">
+          <aside class="sidebar">
+            <nav class="sidenav" aria-label="Secciones">
+              <button type="button" class="nav-item active" data-section="beats">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+                <span class="nav-label">Beats</span>
+                <span id="nav-count-beats" class="nav-count mono">0</span>
+              </button>
+              <button type="button" class="nav-item" data-section="samples">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="2" />
+                </svg>
+                <span class="nav-label">Samples</span>
+                <span id="nav-count-samples" class="nav-count mono">0</span>
+              </button>
+            </nav>
+          </aside>
+
+          <div class="content">
+            <div id="demo-banner" class="demo-banner" hidden>
               <svg
-                width="17"
-                height="17"
+                width="14"
+                height="14"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -126,239 +278,146 @@
                 aria-hidden="true"
               >
                 <circle cx="12" cy="12" r="10" />
-                <circle cx="12" cy="12" r="2" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
               </svg>
-              <span>Samples</span>
-            </button>
-          </nav>
-        </aside>
-
-        <div class="content">
-          <header class="section-topbar">
-            <div class="container section-topbar-inner">
-              <div class="section-heading">
-                <span class="mobile-brand">PROD.GIVED <span class="mono">//</span> VAULT</span>
-                <h2 id="section-title" class="section-title">Beats</h2>
-              </div>
-              <div class="section-actions">
-                <div id="conn-chip" class="conn conn-demo">
-                  <span id="conn-dot" class="conn-dot"></span>
-                  <span id="conn-text" class="conn-text">Iniciando...</span>
-                </div>
-                <button
-                  type="button"
-                  id="btn-settings"
-                  class="btn btn-ghost btn-icon-only"
-                  title="Configuración y sesión"
-                  aria-label="Configuración y sesión"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
-                    />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                </button>
-                <button type="button" id="btn-reload" class="btn btn-ghost" title="Recargar datos">
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-                    <path d="M21 3v5h-5" />
-                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-                    <path d="M8 16H3v5" />
-                  </svg>
-                  <span class="btn-label">Recargar</span>
-                </button>
-                <button
-                  type="button"
-                  id="btn-new"
-                  class="btn btn-primary"
-                  title="Crear un beat nuevo"
-                >
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14" />
-                    <path d="M12 5v14" />
-                  </svg>
-                  <span id="btn-new-label" class="btn-label">Nuevo Beat</span>
-                </button>
-              </div>
+              <span
+                >Modo Local / Demo: los cambios se guardan solo en este navegador. Configurá las
+                variables de entorno del backend para sincronizar con tu Google Sheet real.</span
+              >
             </div>
-          </header>
 
-          <div id="demo-banner" class="demo-banner" hidden>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 16v-4" />
-              <path d="M12 8h.01" />
-            </svg>
-            <span
-              >Modo Local / Demo: los cambios se guardan solo en este navegador. Configurá las
-              variables de entorno del backend para sincronizar con tu Google Sheet real.</span
-            >
-          </div>
+            <main class="container main-area">
+              <div class="page-head">
+                <h2 id="section-title" class="page-title">Beats</h2>
+                <p class="page-sub">Tu catálogo privado de producción</p>
+              </div>
 
-          <main class="container main-area">
-            <section id="view-beats">
-              <section class="stats-grid" aria-label="Resumen del catálogo de beats">
-                <article class="stat-card">
-                  <div class="stat-icon tint-red">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M9 18V5l12-2v13" />
-                      <circle cx="6" cy="18" r="3" />
-                      <circle cx="18" cy="16" r="3" />
-                    </svg>
-                  </div>
-                  <div class="stat-body">
-                    <span id="stat-total" class="stat-value">0</span>
-                    <span class="stat-label">Total de Beats</span>
-                  </div>
-                </article>
-                <article class="stat-card">
-                  <div class="stat-icon tint-emerald">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M20 6 9 17l-5-5" />
-                    </svg>
-                  </div>
-                  <div class="stat-body">
-                    <span id="stat-publicados" class="stat-value">0</span>
-                    <span class="stat-label">Publicados</span>
-                  </div>
-                </article>
-                <article class="stat-card" title="Beats en estado Listo o Hacer video">
-                  <div class="stat-icon tint-amber">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="12" r="10" />
-                      <polyline points="12 6 12 12 16 14" />
-                    </svg>
-                  </div>
-                  <div class="stat-body">
-                    <span id="stat-pendientes" class="stat-value">0</span>
-                    <span class="stat-label">Pendientes</span>
-                  </div>
-                </article>
-                <article class="stat-card">
-                  <div class="stat-icon tint-violet">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="12" r="10" />
-                      <circle cx="12" cy="12" r="2" />
-                    </svg>
-                  </div>
-                  <div class="stat-body">
-                    <span id="stat-sample" class="stat-value">0</span>
-                    <span class="stat-label">Con Sample</span>
-                  </div>
-                </article>
-              </section>
+              <section id="view-beats">
+                <section class="stats-grid" aria-label="Resumen del catálogo de beats">
+                  <article class="stat-card">
+                    <div class="stat-icon tint-blue">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M9 18V5l12-2v13" />
+                        <circle cx="6" cy="18" r="3" />
+                        <circle cx="18" cy="16" r="3" />
+                      </svg>
+                    </div>
+                    <div class="stat-body">
+                      <span id="stat-total" class="stat-value mono">0</span>
+                      <span class="stat-label">Total de Beats</span>
+                    </div>
+                  </article>
+                  <article class="stat-card">
+                    <div class="stat-icon tint-emerald">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    </div>
+                    <div class="stat-body">
+                      <span id="stat-publicados" class="stat-value mono">0</span>
+                      <span class="stat-label">Publicados</span>
+                    </div>
+                  </article>
+                  <article class="stat-card" title="Beats en estado Listo o Hacer video">
+                    <div class="stat-icon tint-amber">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                    </div>
+                    <div class="stat-body">
+                      <span id="stat-pendientes" class="stat-value mono">0</span>
+                      <span class="stat-label">Pendientes</span>
+                    </div>
+                  </article>
+                  <article class="stat-card">
+                    <div class="stat-icon tint-violet">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="2" />
+                      </svg>
+                    </div>
+                    <div class="stat-body">
+                      <span id="stat-sample" class="stat-value mono">0</span>
+                      <span class="stat-label">Con Sample</span>
+                    </div>
+                  </article>
+                </section>
 
-              <section class="filter-bar card">
-                <div class="search">
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="m21 21-4.3-4.3" />
-                  </svg>
-                  <input
-                    id="search-input"
-                    type="text"
-                    placeholder="Buscar por nombre, sample o notas..."
-                    aria-label="Buscar beats"
-                    autocomplete="off"
-                  />
-                  <button
-                    type="button"
-                    id="btn-clear-search"
-                    class="clear-x"
-                    aria-label="Limpiar búsqueda"
-                    hidden
-                  >
+                <section class="filter-bar card">
+                  <select id="filter-estado" class="filter-select" aria-label="Filtrar por estado">
+                    <option value="">Estado: Todos</option>
+                    <option value="Boceto">Estado: Boceto</option>
+                    <option value="Mezcla">Estado: Mezcla</option>
+                    <option value="Listo">Estado: Listo</option>
+                    <option value="Hacer video">Estado: Hacer video</option>
+                    <option value="Publicado">Estado: Publicado</option>
+                  </select>
+                  <select id="filter-estilo" class="filter-select" aria-label="Filtrar por estilo">
+                    <option value="">Estilo: Todos</option>
+                    <option value="Detroit">Estilo: Detroit</option>
+                    <option value="Detroit Sample">Estilo: Detroit Sample</option>
+                    <option value="Chill Detroit">Estilo: Chill Detroit</option>
+                    <option value="Español">Estilo: Español</option>
+                    <option value="Otro">Estilo: Otro</option>
+                  </select>
+                  <select id="filter-canal" class="filter-select" aria-label="Filtrar por canal">
+                    <option value="">Canal: Todos</option>
+                    <option value="@prodgived">Canal: @prodgived</option>
+                    <option value="Español">Canal: Español</option>
+                  </select>
+                  <select id="filter-sample" class="filter-select" aria-label="Filtrar por sample">
+                    <option value="">Sample: Todos</option>
+                    <option value="SI">Sample: SI</option>
+                    <option value="NO">Sample: NO</option>
+                  </select>
+                  <select id="filter-orden" class="filter-select" aria-label="Ordenar">
+                    <option value="">Ordenar: Más nuevos</option>
+                    <option value="antiguos">Ordenar: Más antiguos</option>
+                    <option value="az">Ordenar: A-Z</option>
+                  </select>
+                  <button type="button" id="btn-clear-filters" class="btn btn-ghost btn-sm" hidden>
                     <svg
                       width="13"
                       height="13"
@@ -373,172 +432,71 @@
                       <path d="M18 6 6 18" />
                       <path d="m6 6 12 12" />
                     </svg>
+                    <span>Limpiar filtros</span>
                   </button>
-                </div>
-                <select id="filter-canal" class="filter-select" aria-label="Filtrar por canal">
-                  <option value="">Canal: Todos</option>
-                  <option value="@prodgived">Canal: @prodgived</option>
-                  <option value="Español">Canal: Español</option>
-                </select>
-                <select id="filter-estilo" class="filter-select" aria-label="Filtrar por estilo">
-                  <option value="">Estilo: Todos</option>
-                  <option value="Detroit">Estilo: Detroit</option>
-                  <option value="Detroit Sample">Estilo: Detroit Sample</option>
-                  <option value="Chill Detroit">Estilo: Chill Detroit</option>
-                  <option value="Español">Estilo: Español</option>
-                  <option value="Otro">Estilo: Otro</option>
-                </select>
-                <select id="filter-estado" class="filter-select" aria-label="Filtrar por estado">
-                  <option value="">Estado: Todos</option>
-                  <option value="Boceto">Estado: Boceto</option>
-                  <option value="Mezcla">Estado: Mezcla</option>
-                  <option value="Listo">Estado: Listo</option>
-                  <option value="Hacer video">Estado: Hacer video</option>
-                  <option value="Publicado">Estado: Publicado</option>
-                </select>
-                <select id="filter-sample" class="filter-select" aria-label="Filtrar por sample">
-                  <option value="">Sample: Todos</option>
-                  <option value="SI">Sample: SI</option>
-                  <option value="NO">Sample: NO</option>
-                </select>
-                <button type="button" id="btn-clear-filters" class="btn btn-ghost btn-sm" hidden>
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                  </svg>
-                  <span>Limpiar filtros</span>
-                </button>
-              </section>
+                  <div class="view-toggle" role="group" aria-label="Modo de vista">
+                    <button
+                      type="button"
+                      id="btn-view-grid"
+                      class="vt-btn active"
+                      data-section="beats"
+                      data-view="grid"
+                      title="Vista grilla"
+                      aria-label="Vista grilla"
+                    >
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect width="7" height="7" x="3" y="3" rx="1" />
+                        <rect width="7" height="7" x="14" y="3" rx="1" />
+                        <rect width="7" height="7" x="14" y="14" rx="1" />
+                        <rect width="7" height="7" x="3" y="14" rx="1" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-view-list"
+                      class="vt-btn"
+                      data-section="beats"
+                      data-view="list"
+                      title="Vista lista"
+                      aria-label="Vista lista"
+                    >
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <line x1="8" x2="21" y1="6" y2="6" />
+                        <line x1="8" x2="21" y1="12" y2="12" />
+                        <line x1="8" x2="21" y1="18" y2="18" />
+                        <line x1="3" x2="3.01" y1="6" y2="6" />
+                        <line x1="3" x2="3.01" y1="12" y2="12" />
+                        <line x1="3" x2="3.01" y1="18" y2="18" />
+                      </svg>
+                    </button>
+                  </div>
+                </section>
 
-              <section id="table-shell" class="card table-shell">
-                <div id="table-empty" class="table-state" hidden>
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
-                    <path
-                      d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
-                    />
-                  </svg>
-                  <p class="state-title">No se encontraron beats</p>
-                  <p class="state-hint">
-                    Cargá el primero con «+ Nuevo Beat» o revisá los filtros activos.
-                  </p>
-                </div>
-                <div id="table-wrap" class="table-wrap">
-                  <table class="beats-table">
-                    <thead>
-                      <tr>
-                        <th class="col-beat">Beat</th>
-                        <th>Estilo</th>
-                        <th>BPM / Key</th>
-                        <th>Estado</th>
-                        <th>Sample</th>
-                        <th>Fecha</th>
-                        <th>Links</th>
-                        <th class="col-actions">Acciones</th>
-                      </tr>
-                    </thead>
-                    <tbody id="tbody"></tbody>
-                  </table>
-                </div>
-                <div id="cards-wrap" class="cards-wrap" hidden></div>
-              </section>
-            </section>
-
-            <section id="view-samples" hidden>
-              <section class="stats-grid" aria-label="Resumen de la biblioteca de samples">
-                <article class="stat-card">
-                  <div class="stat-icon tint-violet">
+                <section id="table-shell" class="card table-shell">
+                  <div id="table-empty" class="table-state" hidden>
                     <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="12" r="10" />
-                      <circle cx="12" cy="12" r="2" />
-                    </svg>
-                  </div>
-                  <div class="stat-body">
-                    <span id="stat-samples-total" class="stat-value">0</span>
-                    <span class="stat-label">Total de Samples</span>
-                  </div>
-                </article>
-                <article class="stat-card">
-                  <div class="stat-icon tint-sky">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M9 18V5l12-2v13" />
-                      <circle cx="6" cy="18" r="3" />
-                      <circle cx="18" cy="16" r="3" />
-                    </svg>
-                  </div>
-                  <div class="stat-body">
-                    <span id="stat-samples-en-uso" class="stat-value">0</span>
-                    <span class="stat-label">En Uso</span>
-                  </div>
-                </article>
-                <article class="stat-card">
-                  <div class="stat-icon tint-amber">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
-                      />
-                    </svg>
-                  </div>
-                  <div class="stat-body">
-                    <span id="stat-samples-favoritos" class="stat-value">0</span>
-                    <span class="stat-label">Favoritos</span>
-                  </div>
-                </article>
-                <article class="stat-card">
-                  <div class="stat-icon tint-gray">
-                    <svg
-                      width="16"
-                      height="16"
+                      width="28"
+                      height="28"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -552,42 +510,161 @@
                         d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
                       />
                     </svg>
+                    <p class="state-title">No se encontraron beats</p>
+                    <p class="state-hint">
+                      Cargá el primero con «Nuevo Beat» o revisá los filtros activos.
+                    </p>
                   </div>
-                  <div class="stat-body">
-                    <span id="stat-samples-sin-usar" class="stat-value">0</span>
-                    <span class="stat-label">Sin Usar</span>
+                  <div id="table-wrap" class="table-wrap">
+                    <table class="beats-table">
+                      <thead>
+                        <tr>
+                          <th class="col-beat">Beat</th>
+                          <th>Estilo</th>
+                          <th>BPM / Key</th>
+                          <th>Estado</th>
+                          <th>Sample</th>
+                          <th>Fecha</th>
+                          <th>Links</th>
+                          <th class="col-actions">Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tbody"></tbody>
+                    </table>
                   </div>
-                </article>
+                  <div id="cards-wrap" class="cards-wrap" hidden></div>
+                </section>
               </section>
 
-              <section class="filter-bar card">
-                <div class="search">
-                  <svg
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+              <section id="view-samples" hidden>
+                <section class="stats-grid" aria-label="Resumen de la biblioteca de samples">
+                  <article class="stat-card">
+                    <div class="stat-icon tint-violet">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="2" />
+                      </svg>
+                    </div>
+                    <div class="stat-body">
+                      <span id="stat-samples-total" class="stat-value mono">0</span>
+                      <span class="stat-label">Total de Samples</span>
+                    </div>
+                  </article>
+                  <article class="stat-card">
+                    <div class="stat-icon tint-blue">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M9 18V5l12-2v13" />
+                        <circle cx="6" cy="18" r="3" />
+                        <circle cx="18" cy="16" r="3" />
+                      </svg>
+                    </div>
+                    <div class="stat-body">
+                      <span id="stat-samples-en-uso" class="stat-value mono">0</span>
+                      <span class="stat-label">En Uso</span>
+                    </div>
+                  </article>
+                  <article class="stat-card">
+                    <div class="stat-icon tint-emerald">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="stat-body">
+                      <span id="stat-samples-favoritos" class="stat-value mono">0</span>
+                      <span class="stat-label">Favoritos</span>
+                    </div>
+                  </article>
+                  <article class="stat-card">
+                    <div class="stat-icon tint-gray">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                        <path
+                          d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+                        />
+                      </svg>
+                    </div>
+                    <div class="stat-body">
+                      <span id="stat-samples-sin-usar" class="stat-value mono">0</span>
+                      <span class="stat-label">Sin Usar</span>
+                    </div>
+                  </article>
+                </section>
+
+                <section class="filter-bar card">
+                  <select id="filter-tipo" class="filter-select" aria-label="Filtrar por tipo">
+                    <option value="">Tipo: Todos</option>
+                    <option value="Melodía">Tipo: Melodía</option>
+                    <option value="Vocal">Tipo: Vocal</option>
+                    <option value="Instrumento">Tipo: Instrumento</option>
+                    <option value="Loop">Tipo: Loop</option>
+                    <option value="Drum">Tipo: Drum</option>
+                    <option value="Otro">Tipo: Otro</option>
+                  </select>
+                  <select
+                    id="filter-estado-sample"
+                    class="filter-select"
+                    aria-label="Filtrar por estado de sample"
                   >
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="m21 21-4.3-4.3" />
-                  </svg>
-                  <input
-                    id="sample-search-input"
-                    type="text"
-                    placeholder="Buscar por nombre, origen o notas..."
-                    aria-label="Buscar samples"
-                    autocomplete="off"
-                  />
+                    <option value="">Estado: Todos</option>
+                    <option value="Sin usar">Estado: Sin usar</option>
+                    <option value="En uso">Estado: En uso</option>
+                    <option value="Favorito">Estado: Favorito</option>
+                  </select>
+                  <select
+                    id="filter-orden-sample"
+                    class="filter-select"
+                    aria-label="Ordenar samples"
+                  >
+                    <option value="">Ordenar: Más nuevos</option>
+                    <option value="antiguos">Ordenar: Más antiguos</option>
+                    <option value="az">Ordenar: A-Z</option>
+                  </select>
                   <button
                     type="button"
-                    id="btn-clear-sample-search"
-                    class="clear-x"
-                    aria-label="Limpiar búsqueda"
+                    id="btn-clear-sample-filters"
+                    class="btn btn-ghost btn-sm"
                     hidden
                   >
                     <svg
@@ -604,94 +681,110 @@
                       <path d="M18 6 6 18" />
                       <path d="m6 6 12 12" />
                     </svg>
+                    <span>Limpiar filtros</span>
                   </button>
-                </div>
-                <select id="filter-tipo" class="filter-select" aria-label="Filtrar por tipo">
-                  <option value="">Tipo: Todos</option>
-                  <option value="Melodía">Tipo: Melodía</option>
-                  <option value="Vocal">Tipo: Vocal</option>
-                  <option value="Instrumento">Tipo: Instrumento</option>
-                  <option value="Loop">Tipo: Loop</option>
-                  <option value="Drum">Tipo: Drum</option>
-                  <option value="Otro">Tipo: Otro</option>
-                </select>
-                <select
-                  id="filter-estado-sample"
-                  class="filter-select"
-                  aria-label="Filtrar por estado de sample"
-                >
-                  <option value="">Estado: Todos</option>
-                  <option value="Sin usar">Estado: Sin usar</option>
-                  <option value="En uso">Estado: En uso</option>
-                  <option value="Favorito">Estado: Favorito</option>
-                </select>
-                <button
-                  type="button"
-                  id="btn-clear-sample-filters"
-                  class="btn btn-ghost btn-sm"
-                  hidden
-                >
-                  <svg
-                    width="13"
-                    height="13"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                  </svg>
-                  <span>Limpiar filtros</span>
-                </button>
-              </section>
+                  <div class="view-toggle" role="group" aria-label="Modo de vista de samples">
+                    <button
+                      type="button"
+                      id="btn-sample-view-grid"
+                      class="vt-btn active"
+                      data-section="samples"
+                      data-view="grid"
+                      title="Vista grilla"
+                      aria-label="Vista grilla"
+                    >
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect width="7" height="7" x="3" y="3" rx="1" />
+                        <rect width="7" height="7" x="14" y="3" rx="1" />
+                        <rect width="7" height="7" x="14" y="14" rx="1" />
+                        <rect width="7" height="7" x="3" y="14" rx="1" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-sample-view-list"
+                      class="vt-btn"
+                      data-section="samples"
+                      data-view="list"
+                      title="Vista lista"
+                      aria-label="Vista lista"
+                    >
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <line x1="8" x2="21" y1="6" y2="6" />
+                        <line x1="8" x2="21" y1="12" y2="12" />
+                        <line x1="8" x2="21" y1="18" y2="18" />
+                        <line x1="3" x2="3.01" y1="6" y2="6" />
+                        <line x1="3" x2="3.01" y1="12" y2="12" />
+                        <line x1="3" x2="3.01" y1="18" y2="18" />
+                      </svg>
+                    </button>
+                  </div>
+                </section>
 
-              <section id="sample-shell" class="card table-shell">
-                <div id="sample-empty" class="table-state" hidden>
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
-                    <path
-                      d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
-                    />
-                  </svg>
-                  <p class="state-title">No se encontraron samples</p>
-                  <p class="state-hint">
-                    Cargá el primero con «+ Nuevo Sample» o revisá los filtros activos.
-                  </p>
-                </div>
-                <div id="sample-table-wrap" class="table-wrap">
-                  <table class="beats-table samples-table">
-                    <thead>
-                      <tr>
-                        <th class="col-sample">Sample</th>
-                        <th>Tipo</th>
-                        <th>BPM / Key</th>
-                        <th>Estado</th>
-                        <th>Fecha</th>
-                        <th>Links</th>
-                        <th class="col-actions">Acciones</th>
-                      </tr>
-                    </thead>
-                    <tbody id="sample-tbody"></tbody>
-                  </table>
-                </div>
-                <div id="sample-cards-wrap" class="cards-wrap" hidden></div>
+                <section id="sample-shell" class="card table-shell">
+                  <div id="sample-empty" class="table-state" hidden>
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                      <path
+                        d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+                      />
+                    </svg>
+                    <p class="state-title">No se encontraron samples</p>
+                    <p class="state-hint">
+                      Cargá el primero con «Nuevo Sample» o revisá los filtros activos.
+                    </p>
+                  </div>
+                  <div id="sample-table-wrap" class="table-wrap">
+                    <table class="beats-table samples-table">
+                      <thead>
+                        <tr>
+                          <th class="col-sample">Sample</th>
+                          <th>Tipo</th>
+                          <th>BPM / Key</th>
+                          <th>Estado</th>
+                          <th>Fecha</th>
+                          <th>Links</th>
+                          <th class="col-actions">Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody id="sample-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div id="sample-cards-wrap" class="cards-wrap" hidden></div>
+                </section>
               </section>
-            </section>
-          </main>
+            </main>
+          </div>
         </div>
       </div>
     </div>
@@ -949,7 +1042,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
+                stroke-width="2.4"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
@@ -1125,7 +1218,7 @@
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
+                stroke-width="2.4"
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 aria-hidden="true"
