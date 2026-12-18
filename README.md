@@ -19,9 +19,9 @@ Endpoints del backend:
 | ------------------ | ----------- | --------------------------------- |
 | `/api/config`      | GET         | Estado de configuración (público) |
 | `/api/beats`       | GET, POST   | Listar y crear beats              |
-| `/api/beats/:id`   | PUT, DELETE | Editar y eliminar un beat         |
+| `/api/beats?id=`   | PUT, DELETE | Editar y eliminar un beat         |
 | `/api/samples`     | GET, POST   | Listar y crear samples            |
-| `/api/samples/:id` | PUT, DELETE | Editar y eliminar un sample       |
+| `/api/samples?id=` | PUT, DELETE | Editar y eliminar un sample       |
 
 Cada sección lee y escribe **únicamente** en su pestaña: los beats nunca se mezclan con los samples.
 
@@ -82,10 +82,8 @@ prodgived-vault/
 │     └─ utils.js           # Escape seguro, portapapeles, fechas
 ├─ api/                     # Vercel Functions (Node.js)
 │  ├─ config.js             # GET /api/config
-│  ├─ beats.js              # GET y POST /api/beats
-│  ├─ beats/[id].js         # PUT y DELETE /api/beats/:id
-│  ├─ samples.js            # GET y POST /api/samples
-│  ├─ samples/[id].js       # PUT y DELETE /api/samples/:id
+│  ├─ beats.js              # GET, POST, PUT y DELETE (PUT/DELETE con ?id=) de beats
+│  ├─ samples.js            # GET, POST, PUT y DELETE (PUT/DELETE con ?id=) de samples
 │  └─ _lib/                 # http, env, auth (login) y sheets (repositorio por pestaña)
 ├─ shared/
 │  ├─ beat-model.js         # Modelo de beats: validación estricta + mapeo de filas

@@ -14,9 +14,7 @@ import {
 import { computeStats, filterBeats, hasActiveFilters, validateBeat } from '../public/js/model.js';
 import configHandler from '../api/config.js';
 import beatsHandler from '../api/beats.js';
-import beatIdHandler from '../api/beats/[id].js';
 import samplesHandler from '../api/samples.js';
-import sampleIdHandler from '../api/samples/[id].js';
 import {
   SAMPLE_COLUMNS,
   SampleValidationError,
@@ -295,20 +293,20 @@ test('POST /api/beats sin sesión responde 503', async () => {
   assert.equal(res.statusCode, 503);
 });
 
-test('PUT /api/beats/:id sin sesión responde 503', async () => {
+test('PUT /api/beats?id= sin sesión responde 503', async () => {
   const res = mockRes();
-  await beatIdHandler({ method: 'PUT', headers: {}, query: { id: 'x' }, body: {} }, res);
+  await beatsHandler({ method: 'PUT', headers: {}, query: { id: 'x' }, body: {} }, res);
   assert.equal(res.statusCode, 503);
 });
 
-test('DELETE /api/beats/:id con token inválido responde 401', async () => {
+test('DELETE /api/beats?id= con token inválido responde 401', async () => {
   process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL = 'test@example.iam.gserviceaccount.com';
   process.env.GOOGLE_PRIVATE_KEY = 'test-key';
   process.env.GOOGLE_SHEET_ID = 'test-sheet';
   process.env.GOOGLE_CLIENT_ID = 'test-client';
   process.env.GOOGLE_ALLOWED_EMAIL = 'test@example.com';
   const res = mockRes();
-  await beatIdHandler(
+  await beatsHandler(
     { method: 'DELETE', headers: { authorization: 'Bearer invalido' }, query: { id: 'x' } },
     res,
   );
@@ -325,7 +323,7 @@ test('Métodos no permitidos responden 405 con Allow', async () => {
   const res = mockRes();
   await beatsHandler({ method: 'PATCH', headers: {} }, res);
   assert.equal(res.statusCode, 405);
-  assert.equal(res.headers.Allow, 'GET, POST');
+  assert.equal(res.headers.Allow, 'GET, POST, PUT, DELETE');
 });
 
 const sampleInput = {
@@ -493,20 +491,20 @@ test('POST /api/samples sin sesión responde 503', async () => {
   assert.equal(res.statusCode, 503);
 });
 
-test('PUT /api/samples/:id sin sesión responde 503', async () => {
+test('PUT /api/samples?id= sin sesión responde 503', async () => {
   const res = mockRes();
-  await sampleIdHandler({ method: 'PUT', headers: {}, query: { id: 'x' }, body: {} }, res);
+  await samplesHandler({ method: 'PUT', headers: {}, query: { id: 'x' }, body: {} }, res);
   assert.equal(res.statusCode, 503);
 });
 
-test('DELETE /api/samples/:id con token inválido responde 401', async () => {
+test('DELETE /api/samples?id= con token inválido responde 401', async () => {
   process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL = 'test@example.iam.gserviceaccount.com';
   process.env.GOOGLE_PRIVATE_KEY = 'test-key';
   process.env.GOOGLE_SHEET_ID = 'test-sheet';
   process.env.GOOGLE_CLIENT_ID = 'test-client';
   process.env.GOOGLE_ALLOWED_EMAIL = 'test@example.com';
   const res = mockRes();
-  await sampleIdHandler(
+  await samplesHandler(
     { method: 'DELETE', headers: { authorization: 'Bearer invalido' }, query: { id: 'x' } },
     res,
   );
@@ -523,7 +521,7 @@ test('Métodos no permitidos en samples responden 405 con Allow', async () => {
   const res = mockRes();
   await samplesHandler({ method: 'PATCH', headers: {} }, res);
   assert.equal(res.statusCode, 405);
-  assert.equal(res.headers.Allow, 'GET, POST');
+  assert.equal(res.headers.Allow, 'GET, POST, PUT, DELETE');
 });
 
 for (const [name, fn] of tests) {

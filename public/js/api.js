@@ -74,13 +74,15 @@ export function createBeat(token, beat) {
 }
 
 export function updateBeat(token, id, beat) {
-  return request(`/api/beats/${encodeURIComponent(id)}`, { method: 'PUT', token, body: beat }).then(
-    (data) => data.beat,
-  );
+  return request(`/api/beats?id=${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    token,
+    body: beat,
+  }).then((data) => data.beat);
 }
 
 export function deleteBeat(token, id) {
-  return request(`/api/beats/${encodeURIComponent(id)}`, { method: 'DELETE', token });
+  return request(`/api/beats?id=${encodeURIComponent(id)}`, { method: 'DELETE', token });
 }
 
 export function listSamples(token) {
@@ -94,7 +96,7 @@ export function createSample(token, sample) {
 }
 
 export function updateSample(token, id, sample) {
-  return request(`/api/samples/${encodeURIComponent(id)}`, {
+  return request(`/api/samples?id=${encodeURIComponent(id)}`, {
     method: 'PUT',
     token,
     body: sample,
@@ -102,5 +104,5 @@ export function updateSample(token, id, sample) {
 }
 
 export function deleteSample(token, id) {
-  return request(`/api/samples/${encodeURIComponent(id)}`, { method: 'DELETE', token });
+  return request(`/api/samples?id=${encodeURIComponent(id)}`, { method: 'DELETE', token });
 }
