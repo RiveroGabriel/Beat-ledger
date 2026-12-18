@@ -332,11 +332,9 @@ function bindAll() {
 async function boot() {
   bindAll();
   const config = await api.getConfig();
+  setState({ config: config === null ? null : { ...config, backendAvailable: true } });
   await beats.init(config);
-  setState({
-    config: config === null ? null : { ...config, backendAvailable: true },
-    booted: true,
-  });
+  setState({ booted: true });
   $('boot').hidden = true;
   syncSamples();
 }

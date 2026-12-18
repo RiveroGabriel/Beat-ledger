@@ -1,6 +1,7 @@
 const TOKEN_KEY = 'prodgived-vault.google-id-token';
 const GSI_CALLBACK = 'vaultGsiOnload';
 let gsiPromise = null;
+let gsiInitialized = false;
 
 export function readToken() {
   try {
@@ -52,6 +53,7 @@ export async function renderSignInButton(element, clientId, onCredential) {
       }
     },
   });
+  gsiInitialized = true;
   gsi.renderButton(element, {
     theme: 'filled_black',
     size: 'large',
@@ -63,6 +65,9 @@ export async function renderSignInButton(element, clientId, onCredential) {
 }
 
 export function promptSilentSignIn() {
+  if (!gsiInitialized) {
+    return;
+  }
   gsiReady()
     .then((gsi) => {
       try {
