@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -143,6 +143,80 @@
             </div>
 
             <div class="topbar-actions">
+              <div class="theme-segmented" role="radiogroup" aria-label="Tema de color">
+                <input type="radio" name="theme" id="theme-auto" class="theme-radio" checked />
+                <input type="radio" name="theme" id="theme-dark" class="theme-radio" />
+                <input type="radio" name="theme" id="theme-light" class="theme-radio" />
+                <label
+                  for="theme-auto"
+                  class="theme-option"
+                  title="Tema automático"
+                  aria-label="Tema automático"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+                  </svg>
+                </label>
+                <label
+                  for="theme-light"
+                  class="theme-option"
+                  title="Tema claro"
+                  aria-label="Tema claro"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2" />
+                    <path d="M12 20v2" />
+                    <path d="m4.93 4.93 1.41 1.41" />
+                    <path d="m17.66 17.66 1.41 1.41" />
+                    <path d="M2 12h2" />
+                    <path d="M20 12h2" />
+                    <path d="m6.34 17.66-1.41 1.41" />
+                    <path d="m19.07 4.93-1.41 1.41" />
+                  </svg>
+                </label>
+                <label
+                  for="theme-dark"
+                  class="theme-option"
+                  title="Tema oscuro"
+                  aria-label="Tema oscuro"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  </svg>
+                </label>
+              </div>
               <div id="conn-chip" class="conn conn-demo">
                 <span id="conn-dot" class="conn-dot"></span>
                 <span id="conn-text" class="conn-text">Iniciando...</span>
